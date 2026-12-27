@@ -1,8 +1,8 @@
 {
   "installCommand": "",
-  "buildCommand": "bash scripts/vercel-build.sh",
-  "outputDirectory": "target/dx/zerius-app/release/web/public",
+  "buildCommand": null,
+  "outputDirectory": "web-dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
 }
