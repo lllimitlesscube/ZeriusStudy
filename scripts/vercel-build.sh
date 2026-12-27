@@ -4,7 +4,9 @@ set -euo pipefail
 if ! command -v rustup >/dev/null 2>&1; then
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 fi
-export PATH="$HOME/.cargo/bin:$PATH"
+BIN_DIR="${CARGO_HOME:-$HOME/.cargo}/bin"
+mkdir -p "$BIN_DIR"
+export PATH="$BIN_DIR:$PATH"
 
 rustup target add wasm32-unknown-unknown
 
@@ -22,7 +24,7 @@ if ! command -v dx >/dev/null 2>&1 || [[ "$(dx --version)" != *"$DX_VERSION"* ]]
   fi
   tar -xzf "$TMP_DIR/dx.tar.gz" -C "$TMP_DIR"
   DX_BIN="$(find "$TMP_DIR" -type f -name dx | head -n 1)"
-  install -m 755 "$DX_BIN" "$HOME/.cargo/bin/dx"
+  install -m 755 "$DX_BIN" "$BIN_DIR/dx"
 fi
 
 rm -rf target/dx/zerius-app/release/web/public
