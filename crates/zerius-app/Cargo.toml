@@ -1,0 +1,20 @@
+[package]
+name = "zerius-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+zerius-core.workspace = true
+zerius-supabase.workspace = true
+dioxus.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+
+[features]
+default = []
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]

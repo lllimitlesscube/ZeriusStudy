@@ -1,0 +1,23 @@
+project_id = "zerius-study"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:8080"
+additional_redirect_urls = ["http://127.0.0.1:8080"]
+enable_signup = true
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+# Anonymous friends open shared links without a Supabase JWT; this function
+# validates the opaque share token and returns a short-lived signed URL.
+[functions.shared-file-url]
+verify_jwt = false

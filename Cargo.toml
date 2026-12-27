@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/zerius-core",
+    "crates/zerius-supabase",
+    "crates/zerius-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+zerius-core = { path = "crates/zerius-core" }
+zerius-supabase = { path = "crates/zerius-supabase" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+thiserror = "2"
+urlencoding = "2"
+dioxus = { version = "0.7", features = ["router"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+# Avoid `strip = true` here because wasm-bindgen requires custom sections before wasm-opt runs.

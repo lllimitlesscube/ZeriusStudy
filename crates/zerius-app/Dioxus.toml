@@ -1,0 +1,16 @@
+[application]
+name = "ZeriusStudy"
+default_platform = "desktop"
+asset_dir = "assets"
+
+[web.app]
+title = "ZeriusStudy — Timetable, Homework & Study Share"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "assets"]
+
+[bundle]
+identifier = "com.zeriusstudy.app"
+publisher = "ZeriusStudy"
+short_description = "Cross-platform study timetable, homework, and file sharing app"

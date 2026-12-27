@@ -1,0 +1,11 @@
+Program/App Name : ZeriusStudy
+Support Device: Windows, Android
+Programming Language: Rust
+Database: Supabase
+
+Requirements
+- register/login page
+- add subject class (classroom number, subject ID, time picker start-end, class section)
+- show all subject at timetable
+- each subject can add task, homework title desc due, upload files
+- share link to make friend can view my files, homework, timetable

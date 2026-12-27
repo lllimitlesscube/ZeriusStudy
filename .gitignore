@@ -1,0 +1,28 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+*.pdb
+
+# Dioxus build outputs
+/dist
+crates/zerius-app/dist
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.keystore
+*.jks
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel local state
+.vercel
