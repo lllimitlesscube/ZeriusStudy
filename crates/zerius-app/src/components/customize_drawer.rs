@@ -217,6 +217,18 @@ pub fn CustomizeDrawer() -> Element {
                                         aria_pressed: if prefs.theme == ThemeMode::System { "true" } else { "false" },
                                         onclick: move |_| state.update_prefs(|p| p.theme = ThemeMode::System),
                                         div { class: "mode-preview mode-preview-system",
+                                            div { class: "mode-half mode-half-light",
+                                                div { class: "mode-mini-card",
+                                                    span { class: "mode-mini-accent" }
+                                                    span { class: "mode-mini-line" }
+                                                }
+                                            }
+                                            div { class: "mode-half mode-half-dark",
+                                                div { class: "mode-mini-card",
+                                                    span { class: "mode-mini-accent" }
+                                                    span { class: "mode-mini-line" }
+                                                }
+                                            }
                                             if prefs.theme == ThemeMode::System {
                                                 span { class: "visual-tile-check", IconCheck { size: 10 } }
                                             }
@@ -229,6 +241,11 @@ pub fn CustomizeDrawer() -> Element {
                                         aria_pressed: if prefs.theme == ThemeMode::Light { "true" } else { "false" },
                                         onclick: move |_| state.update_prefs(|p| p.theme = ThemeMode::Light),
                                         div { class: "mode-preview mode-preview-light",
+                                            div { class: "mode-mini-card",
+                                                span { class: "mode-mini-accent" }
+                                                span { class: "mode-mini-line" }
+                                                span { class: "mode-mini-line short" }
+                                            }
                                             if prefs.theme == ThemeMode::Light {
                                                 span { class: "visual-tile-check", IconCheck { size: 10 } }
                                             }
@@ -241,6 +258,11 @@ pub fn CustomizeDrawer() -> Element {
                                         aria_pressed: if prefs.theme == ThemeMode::Dark { "true" } else { "false" },
                                         onclick: move |_| state.update_prefs(|p| p.theme = ThemeMode::Dark),
                                         div { class: "mode-preview mode-preview-dark",
+                                            div { class: "mode-mini-card",
+                                                span { class: "mode-mini-accent" }
+                                                span { class: "mode-mini-line" }
+                                                span { class: "mode-mini-line short" }
+                                            }
                                             if prefs.theme == ThemeMode::Dark {
                                                 span { class: "visual-tile-check", IconCheck { size: 10 } }
                                             }
@@ -253,6 +275,11 @@ pub fn CustomizeDrawer() -> Element {
                                         aria_pressed: if prefs.theme == ThemeMode::Amoled { "true" } else { "false" },
                                         onclick: move |_| state.update_prefs(|p| p.theme = ThemeMode::Amoled),
                                         div { class: "mode-preview mode-preview-amoled",
+                                            div { class: "mode-mini-card",
+                                                span { class: "mode-mini-accent" }
+                                                span { class: "mode-mini-line" }
+                                                span { class: "mode-mini-line short" }
+                                            }
                                             if prefs.theme == ThemeMode::Amoled {
                                                 span { class: "visual-tile-check", IconCheck { size: 10 } }
                                             }

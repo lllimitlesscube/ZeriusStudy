@@ -756,7 +756,7 @@ code {
   flex-direction: column;
   gap: 7px;
   padding: 7px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 12px);
   border: 1.5px solid var(--border);
   background: var(--surface);
   cursor: pointer;
@@ -782,7 +782,7 @@ code {
   gap: 4px;
   height: 54px;
   padding: 5px;
-  border-radius: calc(var(--radius-md) - 4px);
+  border-radius: min(calc(var(--radius-md) - 4px), 8px);
   border: 1px solid rgba(148, 163, 184, 0.28);
   overflow: hidden;
 }
@@ -908,7 +908,7 @@ code {
   align-items: stretch;
   gap: 6px;
   padding: 6px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 12px);
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
@@ -951,32 +951,109 @@ code {
   align-items: center;
   justify-content: center;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
+  z-index: 2;
 }
 
 /* Color Mode Swatches */
 .mode-preview {
   position: relative;
-  height: 40px;
-  border-radius: calc(var(--radius-md) - 5px);
-  border: 1px solid rgba(148, 163, 184, 0.32);
+  height: 44px;
+  border-radius: min(calc(var(--radius-md) - 4px), 8px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
   overflow: hidden;
+  background-clip: padding-box;
+  display: flex;
+  align-items: stretch;
+  padding: 6px;
 }
 
 .mode-preview-system {
-  background: linear-gradient(135deg, #f8fafc 0%, #f8fafc 49.5%, #0f172a 50.5%, #0f172a 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  background: #0b1120;
+}
+
+.mode-half {
+  padding: 6px 4px;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.mode-half-light {
+  background: #f1f5f9;
+}
+
+.mode-half-dark {
+  background: #0b1120;
+  border-left: 1px solid rgba(148, 163, 184, 0.22);
 }
 
 .mode-preview-light {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  background: #f1f5f9;
 }
 
 .mode-preview-dark {
-  background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+  background: #0b1120;
 }
 
 .mode-preview-amoled {
   background: #000000;
-  border-color: rgba(148, 163, 184, 0.42);
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+.mode-mini-card {
+  flex: 1;
+  min-width: 0;
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.5px;
+}
+
+.mode-preview-light .mode-mini-card,
+.mode-half-light .mode-mini-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.mode-preview-dark .mode-mini-card,
+.mode-half-dark .mode-mini-card {
+  background: #162033;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.mode-preview-amoled .mode-mini-card {
+  background: #090b10;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+
+.mode-mini-accent {
+  width: 55%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.mode-mini-line {
+  width: 85%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.36);
+}
+
+.mode-mini-line.short {
+  width: 60%;
+  opacity: 0.72;
+}
+
+.mode-preview-light .mode-mini-line,
+.mode-half-light .mode-mini-line {
+  background: #cbd5e1;
 }
 
 /* Accent Color Swatches */
@@ -1076,7 +1153,7 @@ code {
 .visual-swatch {
   position: relative;
   height: 44px;
-  border-radius: calc(var(--radius-md) - 5px);
+  border-radius: min(calc(var(--radius-md) - 4px), 8px);
   border: 1px solid var(--border-strong);
   overflow: hidden;
   display: flex;
@@ -1143,7 +1220,7 @@ code {
 .font-sample-wrap {
   position: relative;
   height: 46px;
-  border-radius: calc(var(--radius-md) - 5px);
+  border-radius: min(calc(var(--radius-md) - 4px), 8px);
   background: var(--surface-muted);
   border: 1px solid var(--border);
   display: flex;
