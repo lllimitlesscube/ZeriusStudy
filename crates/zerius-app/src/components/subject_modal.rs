@@ -5,7 +5,7 @@ use zerius_core::{
     Subject, SubjectDraft, SUBJECT_COLOR_PALETTE,
 };
 
-use crate::components::icons::{IconAlert, IconPlus, IconTrash, IconX};
+use crate::components::icons::{IconAlert, IconCheck, IconPlus, IconTrash, IconX};
 use crate::state::AppState;
 
 #[component]
@@ -252,30 +252,53 @@ pub fn SubjectModal(
 
                     div { class: "field",
                         label { "Color tag" }
-                        div { class: "color-swatches",
-                            for (name, hex) in SUBJECT_COLOR_PALETTE.iter().copied() {
-                                {
-                                    let selected = color_hex.read().eq_ignore_ascii_case(hex);
-                                    rsx! {
-                                        button {
-                                            key: "{hex}",
-                                            r#type: "button",
-                                            title: "{name}",
-                                            class: if selected { "color-swatch selected" } else { "color-swatch" },
-                                            style: "background: {hex};",
-                                            onclick: move |_| color_hex.set(hex.to_string()),
+                        {
+                            let current_color = color_hex.read().clone();
+                            let is_custom_color = !SUBJECT_COLOR_PALETTE
+                                .iter()
+                                .any(|(_, hex)| current_color.eq_ignore_ascii_case(hex));
+                            rsx! {
+                                div { class: "color-swatches",
+                                    for (name, hex) in SUBJECT_COLOR_PALETTE.iter().copied() {
+                                        {
+                                            let selected = current_color.eq_ignore_ascii_case(hex);
+                                            rsx! {
+                                                button {
+                                                    key: "{hex}",
+                                                    r#type: "button",
+                                                    title: "{name}",
+                                                    aria_label: "Color {name}",
+                                                    aria_pressed: if selected { "true" } else { "false" },
+                                                    class: if selected { "color-swatch selected" } else { "color-swatch" },
+                                                    style: "background: {hex};",
+                                                    onclick: move |_| color_hex.set(hex.to_string()),
+                                                    if selected {
+                                                        IconCheck { size: 13 }
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
+                                    label {
+                                        class: if is_custom_color { "custom-color-swatch selected" } else { "custom-color-swatch" },
+                                        style: if is_custom_color { format!("background: {current_color};") } else { String::new() },
+                                        title: "Pick custom subject color",
+                                        input {
+                                            class: "custom-color-input",
+                                            r#type: "color",
+                                            aria_label: "Pick custom subject color",
+                                            value: "{current_color}",
+                                            oninput: move |e| color_hex.set(e.value()),
+                                        }
+                                        if is_custom_color {
+                                            IconCheck { size: 13 }
+                                        } else {
+                                            IconPlus { size: 13 }
+                                        }
+                                    }
+                                    span { class: "color-hex-chip", "{current_color.to_uppercase()}" }
                                 }
                             }
-                            input {
-                                class: "native-color-input",
-                                r#type: "color",
-                                title: "Pick custom subject color",
-                                value: "{color_hex}",
-                                oninput: move |e| color_hex.set(e.value()),
-                            }
-                            code { "{color_hex.read().to_uppercase()}" }
                         }
                     }
 
